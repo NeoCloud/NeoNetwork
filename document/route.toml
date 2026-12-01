@@ -27,3 +27,9 @@ max-len = 29
 # regarded as an error, so if this IP network is a subnet of another one, write
 # their IP prefix here.
 supernet = ""
+
+# GeoFeed URL (optional). Must be an http:// or https:// URL pointing to an
+# RFC 8805 CSV file, following RFC 9632 / RFC 9877 and the DN42 GeoFeed spec
+# (https://internal.dn42/howto/GeoFeed/). Hosting within NeoNetwork or DN42 is
+# recommended so internal-only peers can reach it.
+geofeed = ""
