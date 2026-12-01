@@ -2,3 +2,4 @@
 type = "subnet"
 name = "HATSNET-NEO-V4"
 max-len = 29
+geofeed = "https://s3.hat.dn42/geofeed.csv"
