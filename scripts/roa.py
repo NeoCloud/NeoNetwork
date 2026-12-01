@@ -14,6 +14,7 @@ from io import StringIO
 from ipaddress import IPv4Network, IPv6Network, ip_network
 from itertools import combinations
 from pathlib import Path
+from urllib.parse import urlparse
 
 import netaddr
 from dns.dnssec import make_ds
@@ -45,6 +46,24 @@ def is_neo_network_asn(asn: int):
 
 def is_dn42_asn(asn: int):
     return 4242420000 <= asn <= 4242429999
+
+
+def validate_geofeed(geofeed):
+    if geofeed is None:
+        return None
+    assert isinstance(geofeed, str), "geofeed must be a string"
+    geofeed = geofeed.strip()
+    if not geofeed:
+        return None
+    assert all(33 <= ord(c) <= 126 for c in geofeed), (
+        f"geofeed URL contains invalid characters: {geofeed!r}"
+    )
+    parsed = urlparse(geofeed)
+    assert parsed.scheme in ("http", "https"), (
+        f"geofeed URL must use http or https scheme: {geofeed!r}"
+    )
+    assert parsed.hostname, f"geofeed URL must include a hostname: {geofeed!r}"
+    return geofeed
 
 
 def name_to_nic_hdl(name):
@@ -110,13 +129,17 @@ def route_to_roa(asn_table: dict):
                 fields["supernet"] = (
                     ip_network(supernet, strict=True) if supernet else None
                 )
+                fields["geofeed"] = validate_geofeed(fields.get("geofeed"))
                 assert fields["name"]
                 assert is_neo_network(fields["prefix"])
                 assert not fields["supernet"] or (
                     is_neo_network(fields["supernet"])
                     and fields["supernet"].supernet_of(fields["prefix"])
                 )
-                yield pick(fields, ["asn", "name", "type", "prefix", "supernet", "maxLength"])
+                yield pick(
+                    fields,
+                    ["asn", "name", "type", "prefix", "supernet", "maxLength", "geofeed"],
+                )
 
     entities = sorted(make_route(), key=lambda item: item["asn"])
     prefixes = [item["prefix"] for item in entities]
@@ -217,11 +240,15 @@ def make_export(roa4, roa6):
         return entity
 
     def filter_route(records, asn):
-        return [
-            pick(roa, ["prefix", "maxLength"], name="netname")
-            for roa in records
-            if roa["asn"] == asn
-        ]
+        result = []
+        for roa in records:
+            if roa["asn"] != asn:
+                continue
+            route = pick(roa, ["prefix", "maxLength"], name="netname")
+            if roa.get("geofeed"):
+                route["geofeed"] = roa["geofeed"]
+            result.append(route)
+        return result
 
     entities = dict(load_entities())
     asn_list = [
