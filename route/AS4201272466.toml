@@ -2,3 +2,4 @@
 type = "subnet"
 name = "SESS-NETWORK"
 description = "Network of Sess"
+geofeed = 'https://sess.dn42/geofeed.csv'
