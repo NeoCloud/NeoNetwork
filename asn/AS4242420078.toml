@@ -1,3 +1,4 @@
 name = "AS-TES286-DN42"
 owner = "TES286"
 description = "TES286's DN42 Network"
+geofeed = "https://storage.tes286.site/dn42/geofeed.csv"
