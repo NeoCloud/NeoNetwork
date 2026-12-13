@@ -175,3 +175,7 @@ $TTL    3600
 208            IN    NS     ns-unicast-c.hat.dn42.
 208            IN    NS     ns-unicast-d.hat.dn42.
 208            IN    DS     1677 13 2 8b5679168957a022bf85cb3e2e141128d6823465f4423b14cedb9d608537c8da
+
+77             IN    NS     ns1.hazel.neo.
+77             IN    DS     24344 13 2 d657d31e5b24d0a551da88f9d7232afd3702e2c3fcf4627bad6ee8885480f361
+77             IN    DS     24344 13 4 afd7400b237bbd1583dc52048315ed198fe723700cd643a8696e4bc5d16724fbfd75549395540950be8326e60371afe0
