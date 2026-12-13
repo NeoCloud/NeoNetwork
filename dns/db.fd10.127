@@ -118,3 +118,8 @@ f.0.0.e                                                IN    NS     ns.kskb.neo.
 3.7.5.1                                               IN    NS     ns1.sironeko.neo.
 3.7.5.1                                               IN    DS     6298 15 2 0a211444e09412f1fe4f02ccae8729a9b6834fd029b3696c16c06eefe237e0b0
 3.7.5.1                                               IN    DS     6298 15 4 ea5e713278f105cd8029e1b9ecc42c0803fee27c274d9ffb9a349cca30a5f085e31aac5f5e1aabd9f436b999043ce159
+
+7.7.2.1                                               IN    NS     ns1.hazel.neo.
+7.7.2.1                                               IN    DS     46878 13 2 603e647b1efd49018b94cbd63845578c63f23a437a8a0d4900baa467652a2136
+7.7.2.1                                               IN    DS     46878 13 4 1d8a5cd2e39b238a9e1c55af7ba8476ef8f70c64e95b49195e43352a5ac6f146230745a174189caf931cc4f8f467cdc4
+

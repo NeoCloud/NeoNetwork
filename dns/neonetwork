@@ -304,3 +304,9 @@ anycast.sironeko          IN    A        172.23.91.254
 anycast.sironeko          IN    AAAA     fd78:d00:721:ff00::53
 ns1.sironeko              IN    A        172.23.91.242
 ns1.sironeko              IN    AAAA     fd78:d00:721:1:f000::53
+
+hazel                     IN    NS       ns1.hazel
+hazel                     IN    DS       53783 13 2 f319949c8cd2bc27ba77b8ed1d85a76d5d4366e91fbbe4f0451f9b832153ea44
+hazel                     IN    DS       53783 13 4 9f0dee64078a783eda51b212344be69bec4b07c87d2ba72a42a79540386313c5ff03a198812240f29c817409ac610c0a
+ns1.hazel                 IN    A        10.127.77.53
+ns1.hazel                 IN    AAAA     fd10:127:1277:ff::53

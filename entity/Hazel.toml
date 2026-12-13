@@ -1,0 +1,8 @@
+name = "Hazel"
+babel = ["ko-1", "en-3", "zh-N"]
+
+[contact]
+email = "209647806+jianghazel@users.noreply.github.com"
+
+[persona]
+pgp = "2C02ED3EFF76BD8AD8DAEF2405701981E5241789"
