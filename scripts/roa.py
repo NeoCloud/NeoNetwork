@@ -142,6 +142,14 @@ def route_to_roa(asn_table: dict):
                 )
 
     entities = sorted(make_route(), key=lambda item: item["asn"])
+    geofeed_by_prefix = {}
+    for item in entities:
+        if not item["geofeed"]:
+            continue
+        prev = geofeed_by_prefix.setdefault(item["prefix"], item["geofeed"])
+        assert prev == item["geofeed"], (
+            f"conflicting geofeed URLs for {item['prefix']}: {prev!r} vs {item['geofeed']!r}"
+        )
     prefixes = [item["prefix"] for item in entities]
     for net1, net2 in combinations(
         sorted(entities, key=lambda net: net["prefix"].prefixlen), 2

@@ -31,5 +31,6 @@ supernet = ""
 # GeoFeed URL (optional). Must be an http:// or https:// URL pointing to an
 # RFC 8805 CSV file, following RFC 9632 / RFC 9877 and the DN42 GeoFeed spec
 # (https://internal.dn42/howto/GeoFeed/). Hosting within NeoNetwork or DN42 is
-# recommended so internal-only peers can reach it.
+# recommended so internal-only peers can reach it. Entries sharing the same
+# prefix must not specify conflicting geofeed URLs.
 geofeed = ""
