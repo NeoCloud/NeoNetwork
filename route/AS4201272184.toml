@@ -1,0 +1,9 @@
+["10.127.218.128/27"]
+type = "subnet"
+name = "ROOTWEBTR-V4"
+max-len = 27
+
+["fd10:127:2184::/48"]
+type = "subnet"
+name = "ROOTWEBTR-V6"
+max-len = 48
